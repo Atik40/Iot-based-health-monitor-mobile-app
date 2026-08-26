@@ -1,14 +1,14 @@
 {
   "project_info": {
-    "project_number": "303225273469",
-    "firebase_url": "https://smart-health-monitor-6558c-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "smart-health-monitor-6558c",
-    "storage_bucket": "smart-health-monitor-6558c.firebasestorage.app"
+    "project_number": "562455435775",
+    "firebase_url": "https://smart-health-monitor-4ce36-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "smart-health-monitor-4ce36",
+    "storage_bucket": "smart-health-monitor-4ce36.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:303225273469:android:d035bad1c76aeee8680514",
+        "mobilesdk_app_id": "1:562455435775:android:3fe3c8fdb50b48f3cfafca",
         "android_client_info": {
           "package_name": "com.example.flutter_application_1"
         }
@@ -16,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBObk8ihgtaQ4qjsdidtSIWwF2BH8Krwqs"
+          "current_key": "AIzaSyAI8pd8pTK_QJfpDUUl0BQdqZzBFx43ZJ4"
         }
       ],
       "services": {

@@ -1,12 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import 'screens/splash_screen.dart';
 import 'services/theme_service.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
   await Firebase.initializeApp();
+
+  // Anonymous Firebase Authentication
+  if (FirebaseAuth.instance.currentUser == null) {
+    try {
+      await FirebaseAuth.instance.signInAnonymously();
+      debugPrint('Firebase Anonymous Login Successful');
+    } catch (e) {
+      debugPrint('Firebase Anonymous Login Failed: $e');
+    }
+  } else {
+    debugPrint(
+      'Firebase User Already Logged In: '
+      '${FirebaseAuth.instance.currentUser!.uid}',
+    );
+  }
 
   runApp(const SmartHealthApp());
 }
@@ -22,7 +40,11 @@ class SmartHealthApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Smart Health Monitor',
+
+          // Current selected theme
           themeMode: themeMode,
+
+          // Light Theme
           theme: ThemeData(
             useMaterial3: true,
             brightness: Brightness.light,
@@ -32,6 +54,8 @@ class SmartHealthApp extends StatelessWidget {
               brightness: Brightness.light,
             ),
           ),
+
+          // Dark Theme
           darkTheme: ThemeData(
             useMaterial3: true,
             brightness: Brightness.dark,
@@ -41,6 +65,7 @@ class SmartHealthApp extends StatelessWidget {
               brightness: Brightness.dark,
             ),
           ),
+
           home: const SplashScreen(),
         );
       },
